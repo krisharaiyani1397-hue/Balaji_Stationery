@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% from "_card.html" import card with context %}{% block content %}<h1 class="title">Special offers</h1>
+{% for o in rows %}<section class="offer reveal" style="background-image:url('{{ url_for('static',filename='uploads/'+o.banner) if o.banner else '' }}')"><div class="shade"></div><div class="p-4 position-relative text-white"><span class="badge bg-warning text-dark fs-6">{{ o.discount_percent }}% OFF</span><h2>{{ o.title }}</h2><p class="mb-0"><i class="fa fa-clock"></i> Valid till {{ o.end_date.strftime('%d %b %Y') }}</p></div></section>
+<div class="row g-4 mb-5">{% for p in o['items'] %}<div class="col-6 col-md-3">{{ card(p) }}</div>{% endfor %}</div>{% else %}<p>No offers today.</p>{% endfor %}{% endblock %}

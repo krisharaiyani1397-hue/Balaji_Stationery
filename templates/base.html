@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balaji Stationery | Premium Stationery for Every Creative Idea</title>
+<link rel="icon" type="image/png" href="{{ url_for('static',filename='images/favicon.png') }}?v=2"><link rel="shortcut icon" href="{{ url_for('favicon') }}?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="{{ url_for('static',filename='css/style.css') }}" rel="stylesheet"></head><body>
+<div id="loader"><img src="{{ url_for('static',filename='images/logo.png') }}" alt=""></div>
+<nav class="navbar navbar-expand-lg sticky-top glass"><div class="container">
+<a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('home') }}"><img src="{{ url_for('static',filename='images/logo.png') }}" height="48" alt="Balaji Stationery"><span class="fw-bold brand">Balaji Stationery</span></a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><i class="fa fa-bars"></i></button>
+<div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav mx-auto">
+{% for e,t in [('home','Home'),('products','Products'),('categories','Categories'),('offers','Offers'),('about','About'),('contact','Contact')] %}<li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint==e }}" href="{{ url_for(e) }}">{{ t }}</a></li>{% endfor %}</ul>
+<form class="d-flex me-3" action="{{ url_for('products') }}"><input class="form-control form-control-sm rounded-pill" name="q" placeholder="Search products"></form>
+<div class="d-flex align-items-center gap-3"><a href="{{ url_for('wishlist') }}" class="position-relative" title="Wishlist"><i class="fa fa-heart"></i><span id="wishBadge" class="badge bg-danger">{{ wish_count }}</span></a>
+<a href="{{ url_for('cart') }}" class="position-relative" title="Cart"><i class="fa fa-cart-shopping"></i><span id="cartBadge" class="badge bg-danger">{{ cart_count }}</span></a>
+{% if session.user_id %}<a href="{{ url_for('orders') }}" title="My orders"><i class="fa fa-box"></i></a><a href="{{ url_for('profile') }}" title="Profile"><i class="fa fa-user"></i></a>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn btn-primary btn-sm rounded-pill">Log out</button></form>
+{% else %}<a class="btn btn-outline-primary btn-sm rounded-pill" href="{{ url_for('login') }}">Log in</a><a class="btn btn-primary btn-sm rounded-pill" href="{{ url_for('register') }}">Register</a>{% endif %}</div></div></div></nav>
+<main class="container py-4">{% for m in get_flashed_messages() %}<div class="alert alert-info shadow-sm fadein">{{ m }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer class="foot mt-5 pt-5 pb-3"><div class="container"><div class="row g-4">
+<div class="col-md-4"><img src="{{ url_for('static',filename='images/logo.png') }}" height="70" class="bg-white rounded p-1 mb-2" alt=""><p>Premium Stationery for Every Creative Idea. Pens, notebooks, art supplies and office essentials.</p></div>
+<div class="col-6 col-md-2"><h6>Shop</h6><a href="{{ url_for('products') }}">All products</a><a href="{{ url_for('categories') }}">Categories</a><a href="{{ url_for('offers') }}">Offers</a><a href="{{ url_for('wishlist') }}">Wishlist</a></div>
+<div class="col-6 col-md-2"><h6>Help</h6>{% for k,t in [('faq','FAQ'),('shipping','Shipping'),('returns','Returns'),('terms','Terms'),('privacy','Privacy')] %}<a href="{{ url_for('info',slug=k) }}">{{ t }}</a>{% endfor %}</div>
+<div class="col-md-4"><h6>Newsletter</h6><form method="post" action="{{ url_for('subscribe') }}" class="d-flex gap-2"><input type="hidden" name="csrf" value="{{ session.csrf }}"><input class="form-control rounded-pill" type="email" name="email" placeholder="Your email" required><button class="btn btn-light rounded-pill">Join</button></form>
+<p class="mt-3"><i class="fa fa-phone"></i> Mon to Sat, 9 am to 8 pm<br><a href="{{ url_for('contact') }}">Contact us</a> · <a href="{{ url_for('admin.page') }}">Admin</a></p></div></div>
+<hr><p class="text-center mb-0">© 2026 Balaji Stationery. All rights reserved.</p></div></footer>
+<div id="toast"></div><a href="#" id="top" title="Back to top"><i class="fa fa-arrow-up"></i></a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="{{ url_for('static',filename='js/main.js') }}"></script></body></html>

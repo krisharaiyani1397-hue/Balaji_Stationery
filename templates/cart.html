@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h1>Your cart</h1>
+{% for r in rows %}<form method="post" action="{{ url_for('cart_update',pid=r.id) }}" class="item p-2 mb-2 d-flex flex-wrap gap-2 align-items-center"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<span class="me-auto">{{ r.name }}: ₹{{ r.final }} × {{ r.quantity }}</span>
+<button class="btn btn-outline-primary btn-sm" name="change" value="-1">−</button><button class="btn btn-outline-primary btn-sm" name="change" value="1">+</button><button class="btn btn-outline-danger btn-sm" name="remove" value="1">Remove</button></form>
+{% else %}<p>Your cart is empty. <a href="{{ url_for('products') }}">Browse products</a></p>{% endfor %}
+{% if rows %}<p>Subtotal ₹{{ total }} (you save ₹{{ saved }}). Shipping ₹{{ shipping }}. <b>Pay ₹{{ total+shipping }}</b></p>
+<form method="post" action="{{ url_for('checkout') }}" class="row g-2"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for n,t in [('name','Full name'),('email','Email'),('phone','Phone'),('address','Full address'),('city','City'),('state','State'),('pin','PIN code')] %}<div class="col-md-6"><input class="form-control" name="{{ n }}" placeholder="{{ t }}" required></div>{% endfor %}
+<div class="col-md-6"><select class="form-select" name="payment"><option value="COD">Cash on Delivery</option><option value="Online (Demo)">Online payment (demo, no money charged)</option></select></div>
+<div><button class="btn btn-primary">Confirm order</button></div></form>{% endif %}{% endblock %}

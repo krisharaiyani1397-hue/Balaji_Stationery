@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_card.html" import card with context %}{% block content %}
+{% set home = request.endpoint=='home' %}
+{% if home %}<section class="slider mb-4">{% for s in slides %}<div class="slide {{ 'on' if loop.first }}" style="background-image:url('{{ url_for('static',filename='uploads/'+s) }}')"></div>{% endfor %}
+<div class="shade"></div><div class="caption"><h1 class="display-4 fw-bold">Premium Stationery for Every Creative Idea</h1><p class="lead">Notebooks, pens, colours and office essentials, delivered across India. Free shipping from ₹499.</p>
+<a class="btn btn-light btn-lg rounded-pill shine" href="#shop">Shop now <i class="fa fa-arrow-right"></i></a> <a class="btn btn-outline-light btn-lg rounded-pill" href="{{ url_for('offers') }}">View offers</a></div>
+<div class="dots">{% for s in slides %}<span class="{{ 'on' if loop.first }}"></span>{% endfor %}</div></section>
+<h2 class="title">Explore categories</h2><div class="cats">{% for c in categories %}<a class="cat reveal" href="{{ url_for('products',category=c.id) }}">{% if c.image %}<img loading="lazy" src="{{ url_for('static',filename='uploads/'+c.image) }}" alt="">{% endif %}<span>{{ c.name }}</span></a>{% endfor %}</div>{% endif %}
+<h2 class="title" id="shop">{{ 'Latest products' if home else 'Products' }}</h2>
+<form class="row g-2 mb-4 glass p-3 rounded-4" action="{{ url_for('products') }}">
+<div class="col-md-4"><input class="form-control" name="q" value="{{ request.args.q }}" placeholder="Name, brand or category"></div>
+<div class="col-md-3"><select class="form-select" name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.id }}" {{ 'selected' if request.args.category==c.id|string }}>{{ c.name }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" type="number" min="0" name="max" value="{{ request.args.max }}" placeholder="Max ₹"></div>
+<div class="col-md-2"><select class="form-select" name="sort">{% for v,t in [('new','Latest'),('low','Price: low'),('high','Price: high'),('az','A to Z')] %}<option value="{{ v }}" {{ 'selected' if request.args.sort==v }}>{{ t }}</option>{% endfor %}</select></div>
+<div class="col-md-1"><button class="btn btn-primary w-100"><i class="fa fa-search"></i></button></div></form>
+<div class="row g-4">{% for p in (items[:8] if home and not request.args else items) %}<div class="col-6 col-md-3">{{ card(p) }}</div>{% else %}<p>No products found. Try another search.</p>{% endfor %}</div>
+{% if home %}<p class="text-center mt-4"><a class="btn btn-primary rounded-pill px-5" href="{{ url_for('products') }}">View all products</a></p>
+<h2 class="title mt-5">Hot deals</h2><div class="row g-4">{% for p in items if p.discount_price %}{% if loop.index<=4 %}<div class="col-6 col-md-3">{{ card(p) }}</div>{% endif %}{% endfor %}</div>
+<h2 class="title mt-5">Why choose us</h2><div class="row g-3">{% for i,t,d in [('fa-medal','Trusted brands','Everyday names students know.'),('fa-truck-fast','Free shipping','On orders from ₹499.'),('fa-hand-holding-dollar','Pay on delivery','Cash on Delivery available.'),('fa-headset','Friendly help','Ask us anything on the Contact page.')] %}<div class="col-6 col-md-3"><div class="item p-4 text-center reveal"><i class="fa {{ i }} fa-2x text-primary mb-2"></i><h3 class="h6">{{ t }}</h3><p class="mb-0 muted">{{ d }}</p></div></div>{% endfor %}</div>
+<h2 class="title mt-5">What customers say (sample)</h2><div class="row g-3">{% for n,t in [('Aarav','Neat packing and good notebooks.'),('Priya','Found my whole school list here.'),('Rohan','The colours are lovely.')] %}<div class="col-md-4"><div class="item p-4 reveal"><div class="text-warning">★★★★★</div><p>“{{ t }}”</p><b>{{ n }}</b></div></div>{% endfor %}</div>{% endif %}{% endblock %}

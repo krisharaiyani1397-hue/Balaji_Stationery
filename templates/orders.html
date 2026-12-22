@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>My orders</h1>{% for o in orders %}<div class="item p-3 mb-3"><b>Order #{{ o.id }}</b>, {{ o.created_at.strftime('%d %b %Y') }}, {{ o.status }}
+<ul>{% for l in o.lines %}<li>{{ l.product_name }} × {{ l.quantity }} at ₹{{ l.price }}</li>{% endfor %}</ul>Total ₹{{ o.total_amount }}, {{ o.payment_method }}</div>{% else %}<p>No orders yet.</p>{% endfor %}{% endblock %}
